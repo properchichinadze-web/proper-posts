@@ -400,6 +400,10 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 /* დადებული: ყველგან ერთი ნაცრისფერი (var(--done)), როგორც კალენდარში */
 .table tr.done td, .table tr.ghead.done td { background: var(--done); color: #fff; }
 .table tr.done .thumb { filter: grayscale(1); opacity: .6; }
+/* პოსტი გაკეთდა, ჯერ არ დადებულა: ღია ნაცრისფერი */
+.table tr.made td, .table tr.ghead.made td { background: #EEF0F3; color: #9CA3AF; }
+.table tr.made .thumb { filter: grayscale(1); opacity: .6; }
+.table tr.made .price-c, .table tr.made .lnk-s, .table tr.made .strong { color: #9CA3AF; }
 .table tr.done .price-c, .table tr.done .lnk-s, .table tr.done .strong, .table tr.done .muted, .table tr.done .gpm { color: #fff; }
 .pcard2.done { background: var(--done); border-color: var(--done); color: #fff; }
 .pcard2.done .thumb { filter: grayscale(1); opacity: .6; }
@@ -469,6 +473,6 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 </head>
 <body>
 <div id="app"></div>
-<script type="module" src="app.js?v=63"></script>
+<script type="module" src="app.js?v=64"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-import { createStore } from './store.js?v=63';
-import { BRAND } from './config.js?v=63';
+import { createStore } from './store.js?v=64';
+import { BRAND } from './config.js?v=64';
 document.title = BRAND.title;
 // ბრენდის ფერები და ხატულა config.js-დან
 (() => {
@@ -499,15 +499,16 @@ function bigTable() {
         const multi = g.length > 1, m0 = mgr(g[0].managerId);
         const live = g.filter(p => !p.cancelled), gp = live.length && live.every(p => p.pick);
         // პოსტი დაიდო: ხაზი ნაცრისფერი (იგივე ფერი, რაც კალენდარში და მთავარზე)
-        const gdone = g.some(p => stageOf(p).i === 4);
+        // პოსტი დაიდო = მუქი ნაცრისფერი (done); პოსტი გაკეთდა, ჯერ არ დადებულა = ღია ნაცრისფერი (made)
+        const gdone = g.some(p => stageOf(p).i === 4), gmade = !gdone && g.some(p => stageOf(p).i >= 2);
         const head = !multi ? '' : groupHead(g, (c1, c2) => `<td data-stop>${live.length ? `<label class="pick"><input type="checkbox" data-pick="${live.map(p => p.id).join(',')}" ${gp ? 'checked' : ''}><span>✓</span></label>` : '<span class="muted">-</span>'}</td><td>${c1}</td><td class="strong">${c2}</td><td>${esc(m0?.brand || g[0].brand)}</td><td>${esc(m0?.fullName || g[0].managerName)}</td>
           <td><span class="sbadge s${esc(g[0].style)}">${esc(STYLES[g[0].style]?.name || '-')}</span></td><td></td><td></td><td></td>
           <td class="muted">${g[0].createdAt ? esc(shortDate(iso(new Date(g[0].createdAt)))) : ''}</td>
-          <td>${confirmBadge(g.find(p => !p.confirmed && !p.cancelled) || g[0])}</td>`, gdone ? 'done' : '');
+          <td>${confirmBadge(g.find(p => !p.confirmed && !p.cancelled) || g[0])}</td>`, gdone ? 'done' : gmade ? 'made' : '');
         return head + g.map(p => {
         const m = mgr(p.managerId); const img = p.images?.[0];
         const link = safeUrl(p.link);
-        return `<tr data-prod="${p.id}" class="${p.cancelled ? 'cancelled' : gdone ? 'done' : p.pick ? 'picked' : ''}${gsub(p, multi)}">
+        return `<tr data-prod="${p.id}" class="${p.cancelled ? 'cancelled' : gdone ? 'done' : gmade ? 'made' : p.pick ? 'picked' : ''}${gsub(p, multi)}">
           <td data-stop>${multi ? '' : p.cancelled ? '<span class="muted">-</span>' : `<label class="pick"><input type="checkbox" data-pick="${p.id}" ${p.pick ? 'checked' : ''}><span>✓</span></label>`}</td>
           <td><span class="thumb sm" style="${img ? `background-image:url('${img}')` : ''}"></span></td>
           <td class="strong">${esc(p.name)}</td>
