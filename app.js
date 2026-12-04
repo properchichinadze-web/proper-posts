@@ -1,5 +1,5 @@
-import { createStore } from './store.js?v=64';
-import { BRAND } from './config.js?v=64';
+import { createStore } from './store.js?v=65';
+import { BRAND } from './config.js?v=65';
 document.title = BRAND.title;
 // ბრენდის ფერები და ხატულა config.js-დან
 (() => {
@@ -1077,7 +1077,7 @@ function bind() {
   $('#import-posts')?.addEventListener('click', importPosts);
   $$('[data-rclear]').forEach(b => b.addEventListener('click', async () => {
     const k = b.dataset.rclear;
-    try { await S.store.updatePost(k, { date: null }); toast('თარიღი მოიხსნა: კალენდარში აღარ არის'); } catch (e) { toast(errText(e)); }
+    try { await S.store.updatePost(k, { date: null, updatedAt: Date.now() }); toast('თარიღი მოიხსნა: კალენდარში აღარ არის'); } catch (e) { toast(errText(e)); }
   }));
   $$('[data-dpick]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openDatePicker(b); }));
   $$('[data-rsave]').forEach(b => b.addEventListener('click', async () => {
@@ -1085,7 +1085,7 @@ function bind() {
     const date = $(`[data-rdate="${k}"]`).value, time = $(`[data-rtime="${k}"]`).value || '12:00';
     if (!date) return toast('აირჩიე თარიღი');
     if (date < todayIso()) return toast('წარსული თარიღი არ შეიძლება');
-    try { await S.store.updatePost(k, { date, time }); delete S.dpDraft[k]; toast('თარიღი შენახულია: ' + niceDate(date) + ' ' + time); } catch (e) { toast(errText(e)); }
+    try { await S.store.updatePost(k, { date, time, updatedAt: Date.now() }); delete S.dpDraft[k]; toast('თარიღი შენახულია: ' + niceDate(date) + ' ' + time); } catch (e) { toast(errText(e)); }
   }));
   $$('[data-mgr]').forEach(b => b.addEventListener('click', () => openManager(b.dataset.mgr)));
   $$('[data-medit]').forEach(b => b.addEventListener('click', () => managerForm(mgr(b.dataset.medit))));
