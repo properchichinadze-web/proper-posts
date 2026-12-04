@@ -182,7 +182,7 @@ h2 { font-size: 18px; font-weight: 700; }
 .badge { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 9px; }
 .b-new { background: #EEF1F7; color: var(--muted); }
 .b-planned { background: var(--plan-soft); color: var(--plan); }
-.b-posted { background: var(--done-soft); color: var(--done); }
+.b-posted { background: var(--done); color: #fff; }
 .b-missed { background: var(--red-soft); color: var(--red); }
 .b-day { background: var(--green-soft); color: var(--green); }
 .empty { text-align: center; color: var(--muted); padding: 28px 10px; }
@@ -304,7 +304,7 @@ h2 { font-size: 18px; font-weight: 700; }
 .stag { display: inline-block; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 5px 12px; }
 .s-planned { background: var(--plan-soft); color: var(--plan); }
 .s-ready { background: #FFF1D6; color: #A86400; }
-.s-posted { background: var(--done-soft); color: var(--done); }
+.s-posted { background: var(--done); color: #fff; }
 .rsum { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .dp-pop { position: absolute; z-index: 60; width: 290px; background: #fff; border: 1.5px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.18); padding: 10px; }
 .dp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
@@ -322,7 +322,9 @@ button.dp-d:hover { background: #F2F3F5; }
 .dp-leg i { width: 14px; height: 14px; border-radius: 4px; background: var(--blue); display: inline-block; }
 .rcard.r-planned { border-left: 6px solid var(--plan); }
 .rcard.r-ready { border-left: 6px solid #E0A23A; }
-.rcard.r-posted { border-left: 6px solid var(--done); background: #F7F8FA; }
+.rcard.r-posted { border-color: var(--done); border-left: 6px solid var(--done); background: var(--done); color: #fff; }
+.rcard.r-posted .muted, .rcard.r-posted b { color: #fff; }
+.rcard.r-posted .links a, .table tr.done .links a, .pcard2.done .links a { color: #fff; border-color: rgba(255,255,255,.6); }
 .rcard.r-posted .thumb { filter: grayscale(1); opacity: .7; }
 .nflag { display: inline-block; background: var(--red); color: #fff; border-radius: 999px; font-size: 11px; font-weight: 700; padding: 1px 7px; margin-right: 4px; }
 .notes { display: flex; flex-direction: column; gap: 6px; }
@@ -395,9 +397,13 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 .price .oldp { font-size: .75em; margin-right: 6px; }
 .promo-lbl { color: var(--red); }
 /* მარკეტინგის ცხრილი: პოსტი მზადაა = ნაცრისფერი ხაზი */
-.table tr.done td, .table tr.ghead.done td { background: #EEF0F3; color: #9CA3AF; }
+/* დადებული: ყველგან ერთი ნაცრისფერი (var(--done)), როგორც კალენდარში */
+.table tr.done td, .table tr.ghead.done td { background: var(--done); color: #fff; }
 .table tr.done .thumb { filter: grayscale(1); opacity: .6; }
-.table tr.done .price-c, .table tr.done .lnk-s, .table tr.done .strong { color: #9CA3AF; }
+.table tr.done .price-c, .table tr.done .lnk-s, .table tr.done .strong, .table tr.done .muted, .table tr.done .gpm { color: #fff; }
+.pcard2.done { background: var(--done); border-color: var(--done); color: #fff; }
+.pcard2.done .thumb { filter: grayscale(1); opacity: .6; }
+.pcard2.done b, .pcard2.done small, .pcard2.done .muted { color: #fff; }
 .gbox { display: flex; flex-direction: column; gap: 6px; border: 2px solid var(--red); border-radius: 14px; padding: 10px; }
 .ghd { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 2px 4px; }
 .ghd small { color: var(--muted); font-size: 12px; margin-left: 4px; }
@@ -463,6 +469,6 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 </head>
 <body>
 <div id="app"></div>
-<script type="module" src="app.js?v=62"></script>
+<script type="module" src="app.js?v=63"></script>
 </body>
 </html>

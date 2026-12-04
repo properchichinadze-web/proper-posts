@@ -1,5 +1,5 @@
-import { createStore } from './store.js?v=62';
-import { BRAND } from './config.js?v=62';
+import { createStore } from './store.js?v=63';
+import { BRAND } from './config.js?v=63';
 document.title = BRAND.title;
 // ბრენდის ფერები და ხატულა config.js-დან
 (() => {
@@ -80,7 +80,9 @@ function shrink(file, max = 1000, q = 0.8) {
 // ჩვენი გამზადებული პოსტები (Firestore: posts, ხედავს მხოლოდ დაშვებული): თარიღი გავიდა ან ლინკები აქვს = გამოქვეყნდა
 const ours = () => S.ours.map(o => {
   const date = o.date || null, time = o.time || '';
-  const posted = o.status === 'posted' || (o.links || []).length > 0;
+  // დადების დრო (თარიღი + საათი, თბილისის დროით) უკვე გავიდა = დადებულია, ხელით მონიშვნის გარეშეც
+  const passed = !!date && `${date}T${time || '12:00'}` <= `${todayIso()}T${new Date().toTimeString().slice(0, 5)}`;
+  const posted = o.status === 'posted' || (o.links || []).length > 0 || passed;
   const status = posted ? 'posted' : date ? 'planned' : 'ready';
   return { id: 'our-' + o.id, our: true, key: o.id, productId: o.productId || null, name: o.title, date, time, where: o.where, style: o.style, images: o.images || [], links: o.links || [], videos: o.videos || [], postText: o.text || '', brand: BRAND.name, managerName: 'მარკეტინგი', status };
 });
@@ -226,10 +228,10 @@ function uploadsPublic(num = 3) {
           <td><span class="sbadge s${esc(g[0].style)}">${esc(STYLES[g[0].style]?.name || '-')}</span></td>
           <td class="muted">${g[0].createdAt ? esc(shortDate(iso(new Date(g[0].createdAt)))) : ''}</td>
           <td>${confirmBadge(g.find(p => !p.confirmed && !p.cancelled) || g[0])}</td>
-          <td><span class="badge ${s0.i === 4 ? 'b-posted' : s0.i === 3 ? 'b-planned' : 'b-new'}">${esc(STAGES[s0.i])}${stageDate(s0)}</span></td><td></td>`);
+          <td><span class="badge ${s0.i === 4 ? 'b-posted' : s0.i === 3 ? 'b-planned' : 'b-new'}">${esc(STAGES[s0.i])}${stageDate(s0)}</span></td><td></td>`, s0.i === 4 ? 'done' : '');
         return head + g.map(p => {
         const img = p.images?.[0]; const s = stageOf(p);
-        return `<tr data-prod="${p.id}" class="${p.cancelled ? 'cancelled' : ''}${gsub(p, multi)}">
+        return `<tr data-prod="${p.id}" class="${p.cancelled ? 'cancelled' : s.i === 4 ? 'done' : ''}${gsub(p, multi)}">
           <td><div style="display:flex;align-items:center;gap:6px"><span class="thumb sm" style="${img ? `background-image:url('${img}')` : ''}"></span>${multi ? '' : postThumb(s)}</div></td>
           <td class="strong">${esc(p.name)}</td>
           <td>${esc(p.brand)}</td>
@@ -496,8 +498,8 @@ function bigTable() {
       <tbody>${list.length ? groupsOf(list).map(g => {
         const multi = g.length > 1, m0 = mgr(g[0].managerId);
         const live = g.filter(p => !p.cancelled), gp = live.length && live.every(p => p.pick);
-        // პოსტი მზადაა (გამზადებულ პოსტებშია): ხაზი ნაცრისფერი, რომ სხვებში არ აგერიოს
-        const gdone = g.some(p => stageOf(p).i >= 2);
+        // პოსტი დაიდო: ხაზი ნაცრისფერი (იგივე ფერი, რაც კალენდარში და მთავარზე)
+        const gdone = g.some(p => stageOf(p).i === 4);
         const head = !multi ? '' : groupHead(g, (c1, c2) => `<td data-stop>${live.length ? `<label class="pick"><input type="checkbox" data-pick="${live.map(p => p.id).join(',')}" ${gp ? 'checked' : ''}><span>✓</span></label>` : '<span class="muted">-</span>'}</td><td>${c1}</td><td class="strong">${c2}</td><td>${esc(m0?.brand || g[0].brand)}</td><td>${esc(m0?.fullName || g[0].managerName)}</td>
           <td><span class="sbadge s${esc(g[0].style)}">${esc(STYLES[g[0].style]?.name || '-')}</span></td><td></td><td></td><td></td>
           <td class="muted">${g[0].createdAt ? esc(shortDate(iso(new Date(g[0].createdAt)))) : ''}</td>
@@ -602,7 +604,7 @@ function roomView(m) {
       <div class="plist2">${mine.length ? mine.map(p => {
         const img = p.images?.[0]; const s = stageOf(p);
         const extra = s.i === 3 && s.post?.date ? `: ${esc(shortDate(s.post.date))} ${esc(s.post.time || '')}` : '';
-        return `<div class="pcard2">
+        return `<div class="pcard2 ${!p.cancelled && s.i === 4 ? 'done' : ''}">
           <button class="pc-head" data-view="${p.id}">
             <span class="thumb" style="${img ? `background-image:url('${img}')` : ''}"></span>
             <span class="tname"><b>${esc(p.name)}</b><small>${esc(STYLES[p.style]?.name || '')} · ${oldTxt(p)}${p.price ? esc(p.price) + ' ₾' : ''} · ${p.createdAt ? esc(shortDate(iso(new Date(p.createdAt)))) : ''}</small></span>
